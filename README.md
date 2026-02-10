@@ -1,16 +1,77 @@
-# React + Vite
+## Professional Library Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project is a **full-stack, production-ready Library Management System** designed for schools, universities, and public libraries. It includes:
 
-Currently, two official plugins are available:
+- **Modern React + Tailwind CSS frontend** (Vite)
+- **Node.js + Express backend** with **MongoDB**
+- **JWT-based authentication** for admins and students
+- **Role-based access control**, audit logging, and reporting endpoints
+- **Hooks for AI recommendations, analytics, and natural language queries**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Folder structure
 
-## React Compiler
+- **frontend** (existing root)
+  - `src/` React UI, dashboards, auth pages
+  - `src/utils/auth.js` talks to the backend using JWT
+- **backend** (`server/` folder)
+  - `server/src/app.js` Express app
+  - `server/src/server.js` startup entrypoint
+  - `server/src/models/*` MongoDB models (`Admin`, `Student`, `Book`, `Loan`, `AuditLog`)
+  - `server/src/routes/*` REST endpoints (`/api/auth`, `/api/books`, `/api/loans`, `/api/reports`, `/api/ai`)
+  - `server/src/services/*` business logic (auth, inventory, loans, reports, AI hooks)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Running locally
 
-## Expanding the ESLint configuration
+1. **Install frontend dependencies** (from project root):
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+```
+
+2. **Install backend dependencies**:
+
+```bash
+cd server
+npm install
+```
+
+3. **Configure environment variables**:
+
+- Copy `.env.example` to `.env` in the project root and adjust values as needed (MongoDB URI, JWT secret, etc.).
+
+4. **Start backend**:
+
+```bash
+cd server
+npm run dev
+```
+
+Backend will run on `http://localhost:4000`.
+
+5. **Start frontend** (in another terminal, from project root):
+
+```bash
+npm run dev
+```
+
+Frontend will run on `http://localhost:5173` and talk to the backend via `VITE_API_BASE_URL`.
+
+### High-level capabilities
+
+- **User management**
+  - Students: email signup + secure login, borrowing history
+  - Admins: Super Admin, Library Manager, Assistant Admin roles, JWT-secured login
+- **Inventory**
+  - Add/edit books with title, author, ISBN, genre, shelf location
+  - Auto-generated barcodes/QR codes and low-stock tracking
+- **Borrowing & returns**
+  - Loan records with due dates and automatic fine calculation
+  - Automatic updates to `availableCopies`
+- **Reporting**
+  - Dashboard summary: total books, active students, total loans, overdue loans
+  - Daily transaction reports (JSON; can be exported to PDF/CSV/Excel by an external reporting layer)
+- **AI hooks**
+  - `/api/ai/recommendations/:studentId` for recommendation engines
+  - `/api/ai/natural-language-query` for admin natural language analytics
+
+This backend is intentionally modular and **SaaS-ready**: you can containerize `server/` and the frontend separately, attach managed MongoDB (e.g., Atlas), and plug in your preferred AI and messaging providers for email/SMS/push notifications and advanced analytics.
