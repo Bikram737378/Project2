@@ -26,7 +26,7 @@ const AdminDashboard = () => {
     console.log('🔍 Checking admin authentication...');
     if (!checkAdminLogin()) {
       console.log('🚫 Admin not authenticated, redirecting to admin login');
-      navigate('/admin');
+      navigate('/administrator');
     }
   }, [checkAdminLogin, navigate]);
 
@@ -143,7 +143,7 @@ const AdminDashboard = () => {
   // Handle logout
   const handleLogout = () => {
     adminLogout();
-    navigate('/admin');
+    navigate('/administrator');
   };
 
   if (loading) {

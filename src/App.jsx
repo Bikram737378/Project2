@@ -86,7 +86,7 @@ const AdminRoute = ({ children }) => {
 
   if (!isAuthenticated) {
     console.log('🚫 Admin not authenticated, redirecting to admin login');
-    return <Navigate to="/admin" replace />;
+    return <Navigate to="/administrator" replace />;
   }
 
   console.log('✅ Admin authenticated, rendering protected route');
@@ -115,7 +115,7 @@ const PublicRoute = ({ children, type = 'student' }) => {
         setRedirectTo('/dashboard');
       } else if (adminLoggedIn) {
         setShouldRedirect(true);
-        setRedirectTo('/admin/dashboard');
+        setRedirectTo('/administrator/dashboard');
       }
       
       setIsLoading(false);
@@ -184,7 +184,7 @@ function App() {
           />
           
           <Route
-            path="/admin"
+            path="/administrator"
             element={
               <PublicRoute type="admin">
                 <AdminLogin />
@@ -193,7 +193,7 @@ function App() {
           />
           
           <Route
-            path="/admin/signup"
+            path="/administrator/signup"
             element={
               <PublicRoute type="admin">
                 <AdminSignup />
@@ -213,7 +213,7 @@ function App() {
 
           {/* Protected Admin Routes - Only accessible when admin is logged in */}
           <Route
-            path="/admin/dashboard"
+            path="/administrator/dashboard"
             element={
               <AdminRoute>
                 <AdminDashboard />
@@ -234,8 +234,6 @@ function App() {
             Library Management System © 2024 | 
             <span className="mx-2">•</span>
             <a href="/" className="text-primary-600 hover:text-primary-700">Student Login</a>
-            <span className="mx-2">•</span>
-            <a href="/admin" className="text-primary-600 hover:text-primary-700">Admin Login</a>
             <span className="mx-2">•</span>
             <button
               onClick={() => {

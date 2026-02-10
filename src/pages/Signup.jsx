@@ -70,29 +70,27 @@ const Signup = () => {
     setIsSubmitting(true);
     
     try {
-      // Simulate API call
-      setTimeout(() => {
-        const result = studentSignup(formData);
-        if (result.success) {
-          setSuccessMessage(`Registration successful! Your Student ID is: ${result.userId}`);
-          setFormData({
-            firstName: '',
-            lastName: '',
-            email: '',
-            phone: '',
-            password: '',
-            confirmPassword: '',
-            studentType: 'Technical',
-            photo: null
-          });
-          
-          // Auto redirect after 3 seconds
-          setTimeout(() => {
-            navigate('/');
-          }, 3000);
-        }
-        setIsSubmitting(false);
-      }, 1000);
+      const result = await studentSignup(formData);
+      if (result.success) {
+        setSuccessMessage(`Registration successful! Your Student ID is: ${result.userId}`);
+        setFormData({
+          firstName: '',
+          lastName: '',
+          email: '',
+          phone: '',
+          password: '',
+          confirmPassword: '',
+          studentType: 'Technical',
+          photo: null
+        });
+        
+        setTimeout(() => {
+          navigate('/');
+        }, 3000);
+      } else if (result.message) {
+        setErrors({ submit: result.message });
+      }
+      setIsSubmitting(false);
     } catch (error) {
       setErrors({ submit: 'Registration failed. Please try again.' });
       setIsSubmitting(false);

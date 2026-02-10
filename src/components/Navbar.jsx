@@ -15,7 +15,7 @@ const Navbar = ({ userId, onLogout, type = 'student', stats }) => {
 
   const handleLogout = () => {
     if (onLogout) onLogout();
-    navigate(type === 'admin' ? '/admin' : '/');
+    navigate(type === 'admin' ? '/administrator' : '/');
   };
 
   return (
@@ -23,7 +23,7 @@ const Navbar = ({ userId, onLogout, type = 'student', stats }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           <div className="flex items-center">
-            <Link to={type === 'admin' ? '/admin/dashboard' : '/dashboard'} className="flex items-center">
+            <Link to={type === 'admin' ? '/administrator/dashboard' : '/dashboard'} className="flex items-center">
               <FaBook className="text-2xl text-primary-600 mr-2" />
               <span className="text-xl font-bold text-gray-800">Library System</span>
             </Link>

@@ -44,18 +44,15 @@ const AdminLogin = () => {
     setIsSubmitting(true);
     
     try {
-      // Simulate API call
-      setTimeout(() => {
-        const result = adminLogin(formData.adminId, formData.password);
-        
-        if (result.success) {
-          navigate('/admin/dashboard');
-        } else {
-          setErrors({ submit: result.message });
-        }
-        
-        setIsSubmitting(false);
-      }, 1000);
+      const result = await adminLogin(formData.adminId, formData.password);
+      
+      if (result.success) {
+        navigate('/administrator/dashboard');
+      } else {
+        setErrors({ submit: result.message });
+      }
+      
+      setIsSubmitting(false);
     } catch (error) {
       setErrors({ submit: 'Login failed. Please try again.' });
       setIsSubmitting(false);
@@ -134,11 +131,6 @@ const AdminLogin = () => {
             )}
           </button>
 
-          <div className="text-center">
-            <p className="text-sm text-gray-400">
-              Demo Credentials: ADMIN001 / admin123
-            </p>
-          </div>
         </form>
       </div>
     </div>

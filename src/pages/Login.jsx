@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import FormInput from '../components/FormInput';
 import { useAuth } from '../utils/auth';
-import { FaBook, FaSignInAlt, FaUserShield, FaUserPlus } from 'react-icons/fa';
+import { FaBook, FaSignInAlt } from 'react-icons/fa';
 
 /**
  * Student Login Page
@@ -71,7 +71,7 @@ const Login = () => {
     setLoginError('');
     
     try {
-      const result = studentLogin(formData.email, formData.password);
+      const result = await studentLogin(formData.email, formData.password);
       
       if (result.success) {
         console.log('✅ Login successful, redirecting...');
@@ -257,35 +257,23 @@ const Login = () => {
           </div>
         </form>
 
-        {/* Admin Access Section */}
+        {/* Reset Data Section */}
         <div className="relative mt-8">
           <div className="absolute inset-0 flex items-center">
             <div className="w-full border-t border-gray-300"></div>
           </div>
-          <div className="relative flex justify-center text-sm">
-            <span className="px-4 bg-white text-gray-500">Or continue as</span>
+          <div className="relative flex justify-center">
+            <button
+              type="button"
+              onClick={resetDatabase}
+              className="flex items-center justify-center bg-red-50 hover:bg-red-100 text-red-700 font-medium py-2 px-4 rounded-lg transition-colors border border-red-200 text-sm"
+            >
+              <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clipRule="evenodd" />
+              </svg>
+              Reset Data
+            </button>
           </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-4">
-          <Link
-            to="/admin"
-            className="flex items-center justify-center btn-secondary py-3 hover:bg-gray-300 transition-colors"
-          >
-            <FaUserShield className="mr-2" />
-            Administrator
-          </Link>
-          
-          <button
-            type="button"
-            onClick={resetDatabase}
-            className="flex items-center justify-center bg-red-50 hover:bg-red-100 text-red-700 font-medium py-3 px-4 rounded-lg transition-colors border border-red-200"
-          >
-            <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
-              <path fillRule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clipRule="evenodd" />
-            </svg>
-            Reset Data
-          </button>
         </div>
 
         {/* Debug Info (Hidden by default) */}
@@ -319,10 +307,8 @@ const Login = () => {
         <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
           <p className="text-sm font-medium text-blue-800 mb-1">Demo Credentials:</p>
           <div className="text-xs text-blue-700 space-y-1">
-            <p><span className="font-medium">Student:</span> john@example.com / password123</p>
-            <p><span className="font-medium">Student:</span> jane@example.com / password123</p>
-            <p><span className="font-medium">Admin:</span> ADMIN001 / admin123</p>
-            <p><span className="font-medium">Admin:</span> ADMIN002 / manager123</p>
+            <p><span className="font-medium">Student:</span> Register a new account to get started</p>
+            <p className="text-gray-600 mt-2">Note: You need to register first before logging in</p>
           </div>
         </div>
       </div>
